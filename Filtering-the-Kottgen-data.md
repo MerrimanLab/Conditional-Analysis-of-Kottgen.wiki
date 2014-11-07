@@ -30,18 +30,15 @@ To replicate the filtering on effective sample size I ran all of the chromosomes
 4. load kottgenfornhat into R and determine mean and sd from the column "n".
 
 ``mean(kottgenfornhat$n)
-
 sd(kottgenfornhat$n)``
 
 5. filter SNPs based on mean + or - 2SD. 
 
 ``Kottgen_n_filtered1<-subset(kottgenfornhat, n>=78415.02)
-
 Kottgen_n_filtered2<-subset(Kottgen_n_filtered1, n<=130062)``
 
 
 6. To filter Kottgen_URATE_MAF_filtered.txt or Kottgen_urate_MAF_filtered2 to remove the same SNPs. Merge Kottgen_urate_MAF_filtered2 and Kottgen_n_filtered2 then only write the relevant columns to a file. 
 
 ``kottgen_filtered<-merge(Kottgen_urate_MAF_filtered2,Kottgen_n_filtered2, by.x="MarkerName", by.y="SNP")
-
 write.table(Kottgen_filtered[,c("MarkerName", "ALlele1", "Allele2", "Freq1", "Effect", "StdErr", "P.value", "TotalSampleSize")], file="Kottgen_URATE_filtered_MAF_n.txt", quote=FALSE,row.names=FALSE,sep="\t")``
