@@ -5,13 +5,10 @@ In Yang et al (2012) they filtered the GIANT dataset before use by
 2. excluding SNPs with MAF of <0.01
 
 
-To replicate the filtering based on MAF I quickly used the subset function in R.
-
-``Kottgen_urate_MAF_filtered<-subset(kottgen_urate, Freq1>=0.01)
-
-Kottgen_urate_MAF_filtered2<-subset(Kottgen_urate_MAF_filtered, Freq1<=0.99)
-
-write.table(Kottgen_urate_MAF_filtered2, file="Kottgen_URATE_MAF_filtered.txt", row.names=F, quote=F, sep="\t")``
+To replicate the filtering based on MAF I quickly used the subset function in R.   
+``Kottgen_urate_MAF_filtered<-subset(kottgen_urate, Freq1>=0.01)   
+Kottgen_urate_MAF_filtered2<-subset(Kottgen_urate_MAF_filtered, Freq1<=0.99)   
+write.table(Kottgen_urate_MAF_filtered2, file="Kottgen_URATE_MAF_filtered.txt", row.names=F, quote=F, sep="\t")``   
 
 make this file compatible GCTA. Alleles to UPPERCASE. save as .ma using text wrangler.
 
